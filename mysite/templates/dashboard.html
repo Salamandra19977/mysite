@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %} Dashboard {% endblock %}
+
+{% block content %}
+<h2>Загальна статистика!</h2>
+  <ul>
+    <li>Total students: {{ total_students }}</li>
+    <li>Avg score: {{ avg_score }}</li>
+    <li>Total courses: {{ total_courses }}</li>
+    <li>Total teachers: {{ total_teachers }}</li>
+    <li>test data: {{ courses_labels }}</li>
+    <li>test data: {{ courses_data }}</li>
+  </ul>
+  <h2>Students per Course</h2>
+  <canvas id="coursesChart"></canvas>
+  <style>
+    canvas {
+      width: 1000px !important;
+      height: 500px !important;
+    }
+  </style>
+{% endblock %}
+
+{% block js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        new Chart(document.getElementById("coursesChart"), {
+           type: "bar",
+           data: {
+              labels: {{ courses_labels|safe }},
+              datasets: [
+                {
+                  label: "Students",
+                  data: {{ courses_data|safe }}
+                }
+              ]
+           }
+        })
+      </script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %} List Students {% endblock %}
+
+{% block content %}
+        <h1>Students</h1>
+    <ul>
+        {% for student in students %}
+            <li>
+                {{ student.name }} - Score: {{ student.score }} - Hours: {{ student.hours_studied }}
+                Teacher: {{student.teacher.name}}
+                Courses: {% for c in student.courses.all %} {{ c.title }} {% endfor %}
+            </li>
+        {% empty %}
+            <li>No students</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Top 3 Students </h2>
+    <ul>
+        {% for student in top3 %}
+            <li>{{student.name}} - Score: {{student.score}}</li>
+        {% empty %}
+            <li>No students</li>
+        {% endfor %}
+    </ul>
+    <h2>Students (score > 90 or hours_studied > 5)</h2>
+    <ul>
+        {% for student in q_filtered %}
+            <li>{{student.name}} - Score: {{student.score}} - Hours: {{student.hours_studied}}</li>
+        {% empty %}
+            <li>No students</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'student_add' %}">Add Student</a>
+    <a href="{% url 'load_test_data' %}">Create new data</a>
+{% endblock %}
